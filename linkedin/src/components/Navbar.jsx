@@ -3,6 +3,7 @@ import React, { useState, useEffect } from "react";
 import { 
   FaHome, FaUsers, FaBriefcase, FaBell, FaCommentDots, FaMoon, FaSun 
 } from "react-icons/fa";
+import { useNavigate } from "react-router-dom";   // ✅ importar navegación
 import profilePic from "../assets/profile.jpg";
 
 const menuItems = [
@@ -17,6 +18,7 @@ export default function Navbar() {
   const [active, setActive] = useState("Inicio");
   const [darkMode, setDarkMode] = useState(false);
   const [showProfileDropdown, setShowProfileDropdown] = useState(false);
+  const navigate = useNavigate();   // ✅ hook de react-router
 
   // Dark/Light mode persistente
   useEffect(() => {
@@ -33,6 +35,12 @@ export default function Navbar() {
       localStorage.setItem("theme", "light");
     }
   }, [darkMode]);
+
+  // ✅ función logout
+  const handleLogout = () => {
+    localStorage.removeItem("auth");  // quitar autenticación
+    navigate("/");                    // redirigir a Login
+  };
 
   return (
     <div className="flex items-center justify-between px-6 py-2 border-b border-gray-200 bg-white dark:bg-gray-900 dark:border-gray-700 relative">
@@ -68,12 +76,6 @@ export default function Navbar() {
                   {item.badge}
                 </span>
               )}
-
-              {item.tooltip && (
-                <span className="absolute bottom-10 bg-gray-800 text-white text-xs rounded px-2 py-1 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
-                  {item.tooltip}
-                </span>
-              )}
             </div>
           );
         })}
@@ -100,9 +102,18 @@ export default function Navbar() {
           {/* Dropdown */}
           {showProfileDropdown && (
             <div className="absolute top-10 right-0 bg-white dark:bg-gray-800 shadow-lg rounded-lg py-2 w-48 z-50 transition-transform transform scale-95 animate-fade-in">
-              <button className="w-full text-left px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700 transition rounded">Mi perfil</button>
-              <button className="w-full text-left px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700 transition rounded">Configuración</button>
-              <button className="w-full text-left px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700 transition rounded">Cerrar sesión</button>
+              <button className="w-full text-left px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700 transition rounded">
+                Mi perfil
+              </button>
+              <button className="w-full text-left px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700 transition rounded">
+                Configuración
+              </button>
+              <button 
+                onClick={handleLogout}   // ✅ aquí conectamos logout
+                className="w-full text-left px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700 transition rounded"
+              >
+                Cerrar sesión
+              </button>
             </div>
           )}
         </div>
