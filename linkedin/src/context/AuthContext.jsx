@@ -11,7 +11,7 @@ export function AuthProvider({ children }) {
   }, []);
 
   const login = (email, password) => {
-    if (email === "test@correo.com" && password === "123456") {
+    if (email === "daniel@test.com" && password === "123456") {
       const loggedUser = { name: "Daniel", email };
       localStorage.setItem("user", JSON.stringify(loggedUser));
       setUser(loggedUser);
