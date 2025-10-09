@@ -1,7 +1,7 @@
 import React, { useState, useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext.jsx";
-import logo from "../assets/logo.jpeg"; // <-- Importar tu logo
+import logo from "../assets/logo.png"; // <-- Importar tu logo
 
 export default function Login() {
   const { login } = useContext(AuthContext);
@@ -22,7 +22,7 @@ export default function Login() {
         
         
 
-        <h2 className="text-3xl font-bold mb-6 text-center text-gray-800 dark:text-gray-100">
+        <h2 className="text-3xl font-bold mb-6 text-center text-zinc-600">
           Iniciar Sesión
         </h2>
 
